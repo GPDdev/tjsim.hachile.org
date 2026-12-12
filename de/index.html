@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Tongji-Uni-Simulator</title>
+  <meta name="description" content="Zurück zum ersten Tag. Erlebe vier Jahre an der Tongji-Uni.">
+  <meta name="theme-color" content="#21365c">
+  <meta property="og:title" content="Tongji-Uni-Simulator">
+  <meta property="og:description" content="Zurück zum ersten Tag. Erlebe vier Jahre an der Tongji-Uni.">
+  <meta property="og:image" content="https://tjsim.hachile.org/assets/gate.webp">
+  <link rel="icon" href="assets/cap.png" type="image/png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/ark-pixel-12px-proportional-zh_hans.ttf.woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body data-scene="gate">
+  <div class="backdrop" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="assets/gate-phone.webp">
+      <img src="assets/gate.webp" alt="" fetchpriority="high">
+    </picture>
+    <div class="landscape"></div>
+    <div class="leaves"></div>
+  </div>
+  <div class="utilities" aria-label="Einstellungen"></div>
+  <main id="app">
+    <section class="splash">
+      <h1 class="title-art intl stacked" aria-label="Tongji-Uni-Simulator">
+        <b class="wordmark" aria-hidden="true"><strong>TONGJI-UNI</strong> <em>SIMULATOR</em></b>
+      </h1>
+      <div class="main-menu"></div>
+      <noscript>Zum Spielen JavaScript aktivieren.</noscript>
+      <div class="edition">v1.0.0</div>
+      <div class="signature">Inoffizielles Spiel</div>
+    </section>
+  </main>
+  <dialog id="popup" aria-labelledby="modal-title"></dialog>
+  <div class="toast" role="status"></div>
+</body>
+</html>

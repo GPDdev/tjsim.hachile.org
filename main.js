@@ -1,3 +1,4 @@
+import { t, lang, languages, languagePicker } from './i18n.js';
 import { endings, friends, majors } from './campus.js';
 import { enroll, gradePoint, readableSave, step } from './game.js';
 import { button, classmates, collection, competitions, dateScene, gameView, guide, menu,
@@ -35,7 +36,7 @@ function load() {
     }
     game = readableSave(data?.game) ? data.game : null;
   } catch {
-    notify('未能读取存档，可以开始新游戏。');
+    notify(t('未能读取存档，可以开始新游戏。'));
   }
 }
 
@@ -45,15 +46,16 @@ function save() {
     canSave = true;
   } catch {
     canSave = false;
-    notify('无法写入浏览器存档，请保持本页打开。');
+    notify(t('无法写入浏览器存档，请保持本页打开。'));
   }
 }
 
 function renderUtilities() {
-  const help = (!atTitle || (game && game.phase !== 'ending')) ? utility('游戏指南', 'guide') : '';
-  const sound = utility(audioOn ? '关闭音乐' : '开启音乐', 'music', audioOn ? 'audio' : 'mute');
-  const fullscreen = document.fullscreenElement ? utility('退出全屏', 'fullscreen', 'shrink') : utility('全屏', 'fullscreen', 'full');
-  utilities.innerHTML = help + sound + (document.fullscreenEnabled ? fullscreen : '');
+  const help = (!atTitle || (game && game.phase !== 'ending')) ? utility(t('游戏指南'), 'guide') : '';
+  const sound = utility(audioOn ? t('关闭音乐') : t('开启音乐'), 'music', audioOn ? 'audio' : 'mute');
+  const fullscreen = document.fullscreenElement ? utility(t('退出全屏'), 'fullscreen', 'shrink') : utility(t('全屏'), 'fullscreen', 'full');
+  const language = '<button class="pixel square language" type="button" data-act="language" aria-label="' + t('切换语言') + '" title="' + t('切换语言') + '"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5h16M4 17.5h16"/></svg><span>' + languages[lang][0] + '</span></button>';
+  utilities.innerHTML = language + help + sound + (document.fullscreenEnabled ? fullscreen : '');
   utilities.querySelector('[data-act="music"]').setAttribute('aria-pressed', String(audioOn));
 }
 
@@ -66,7 +68,7 @@ function titleScreen() {
   app.querySelector('.main-menu').innerHTML = menu(game);
   if (!canSave) {
     const resume = app.querySelector('.resume');
-    if (resume) resume.textContent = '本局仅在当前页面中保留';
+    if (resume) resume.textContent = t('本局仅在当前页面中保留');
   }
   renderUtilities();
   window.scrollTo(0, 0);
@@ -74,14 +76,17 @@ function titleScreen() {
 
 function modal(markup) {
   popup.innerHTML = markup;
+  for (const link of popup.querySelectorAll('.locale-picker a')) {
+    if (!atTitle) link.hash = 'play';
+  }
   if (!popup.open) popup.showModal();
   popup.querySelector('.window-body').scrollTop = 0;
   popup.querySelector('.close').focus({ preventScroll: true });
 }
 
 function randomName(previous) {
-  const choices = names.filter(n => n !== previous);
-  return choices[Math.floor(Math.random() * choices.length)];
+  const choices = names.filter(n => t(n) !== previous);
+  return t(choices[Math.floor(Math.random() * choices.length)]);
 }
 
 function animateRush() {
@@ -104,7 +109,7 @@ function play(keepPosition = false) {
   const scenes = { courses: 'library', rush: 'library', miss: 'library', exam: 'library', plan: 'night', ending: 'summer' };
   document.body.dataset.scene = scenes[game.phase] || (game.term % 2 ? 'spring' : 'autumn');
   app.innerHTML = gameView(game);
-  if (!canSave) app.querySelector('.game').insertAdjacentHTML('afterbegin', '<p class="temporary">当前浏览器无法保存，请保持本页打开</p>');
+  if (!canSave) app.querySelector('.game').insertAdjacentHTML('afterbegin', `<p class="temporary">${t('当前浏览器无法保存，请保持本页打开')}</p>`);
   renderUtilities();
   if (!keepPosition) window.scrollTo(0, 0);
   if (game.phase === 'rush') animateRush();
@@ -118,7 +123,7 @@ function advance(action, value) {
   play(action === 'toggle');
   if (before.phase === 'rush') {
     const won = game.phase !== 'miss';
-    notify(won ? '抢课成功，已加入课表！' : '名额已满，快去补选吧！');
+    notify(won ? t('抢课成功，已加入课表！') : t('名额已满，快去补选吧！'));
     if (won) chime(true);
   }
   if (game.awards.length > before.awards.length || game.phase === 'ending' || action === 'confess') chime(true);
@@ -140,20 +145,21 @@ async function poster() {
   ctx.textAlign = 'center';
   ctx.fillStyle = '#203157';
   ctx.font = '48px Ark, sans-serif';
-  ctx.fillText(endings.find(e => e.id === s.ending).title, 540, 696, 980);
+  ctx.fillText(t(endings.find(e => e.id === s.ending).title), 540, 696, 980);
   ctx.font = '32px sans-serif';
-  ctx.fillText(`${s.name}　/　${majors[s.major].name}`, 540, 765, 990);
-  ctx.fillText(`绩点 ${gradePoint(s).toFixed(2)}　　学分 ${s.credits}　　竞赛获奖 ${s.awards.length} 次`, 540, 824);
+  ctx.fillText(`${s.name}　/　${t(majors[s.major].name)}`, 540, 765, 990);
+  ctx.fillText(`${t('绩点')} ${gradePoint(s).toFixed(2)}　　${t('学分')} ${s.credits}　　${t('获奖')} ${s.awards.length}`, 540, 824);
   ctx.font = '24px Ark, sans-serif';
   ctx.fillStyle = '#45618a';
-  ctx.fillText('同济大学模拟器　/　tjsim.hachile.org', 540, 909);
+  ctx.fillText(t('同济大学模拟器') + '　/　tjsim.hachile.org', 540, 909);
   const link = document.createElement('a');
   link.href = canvas.toDataURL('image/png');
-  link.download = '同济四年-纪念卡.png';
+  link.download = 'Tongji-' + s.ending + '.png';
   link.click();
 }
 
 const dialogs = {
+  language: () => panel(t('切换语言'), languagePicker(), 'book'),
   new: () => registration(randomName(), game && game.phase !== 'ending'),
   guide,
   collection: () => collection(unlocked, atTitle && game?.phase === 'ending'),
@@ -161,8 +167,8 @@ const dialogs = {
   contest: () => competitions(game),
   date: () => game.partner < 0 ? classmates(game) : dateScene(game, game.partner),
   meet: id => dateScene(game, id),
-  breakup: id => panel('好好告别', `<p class="story">要和${friends[id].name}分开吗？这次交谈会消耗 1 次行动，之后你们仍是朋友。</p>
-    <div class="bar">${button('再想想', 'close')}${button('决定分开', 'part', '', 'gold', id)}</div>`, 'heart')
+  breakup: id => panel(t('好好告别'), `<p class="story">${t('要和{0}分开吗？这次交谈会消耗 1 次行动，之后你们仍是朋友。', friends[id].name)}</p>
+    <div class="bar">${button(t('再想想'), 'close')}${button(t('决定分开'), 'part', '', 'gold', id)}</div>`, 'heart')
 };
 
 async function handleAction(target) {
@@ -213,7 +219,7 @@ document.addEventListener('click', event => {
   if (!target || target.disabled || !target.isConnected) return;
   handleAction(target).catch(error => {
     console.error(error);
-    notify('操作未完成，请再试一次。');
+    notify(t('操作未完成，请再试一次。'));
   });
 });
 
@@ -222,7 +228,7 @@ popup.addEventListener('submit', event => {
   const form = event.target;
   const name = form.elements.nickname;
   if (!name.value.trim()) {
-    name.setCustomValidity('请填写昵称');
+    name.setCustomValidity(t('请填写昵称'));
     name.reportValidity();
     return;
   }
@@ -249,7 +255,7 @@ window.addEventListener('storage', event => {
   popup.close();
   load();
   titleScreen();
-  notify('已同步其他标签页的进度。');
+  notify(t('已同步其他标签页的进度。'));
 });
 
 const leaves = document.querySelector('.leaves');
@@ -261,4 +267,7 @@ for (let i = 0; i < 14; i++) {
   leaves.append(leaf);
 }
 load();
-titleScreen();
+if (location.hash === '#play' && game) {
+  history.replaceState(null, '', location.pathname + location.search);
+  play();
+} else titleScreen();

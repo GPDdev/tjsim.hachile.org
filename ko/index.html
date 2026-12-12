@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>퉁지대학교 시뮬레이터</title>
+  <meta name="description" content="입학 첫날로 돌아가 퉁지대의 4년을 다시 살아 보세요.">
+  <meta name="theme-color" content="#21365c">
+  <meta property="og:title" content="퉁지대학교 시뮬레이터">
+  <meta property="og:description" content="입학 첫날로 돌아가 퉁지대의 4년을 다시 살아 보세요.">
+  <meta property="og:image" content="https://tjsim.hachile.org/assets/gate.webp">
+  <link rel="icon" href="assets/cap.png" type="image/png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/ark-pixel-12px-proportional-zh_hans.ttf.woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body data-scene="gate">
+  <div class="backdrop" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="assets/gate-phone.webp">
+      <img src="assets/gate.webp" alt="" fetchpriority="high">
+    </picture>
+    <div class="landscape"></div>
+    <div class="leaves"></div>
+  </div>
+  <div class="utilities" aria-label="게임 설정"></div>
+  <main id="app">
+    <section class="splash">
+      <h1 class="title-art intl compact" aria-label="퉁지대학교 시뮬레이터">
+        <b class="wordmark" aria-hidden="true"><strong>퉁지대학교</strong> <em>시뮬레이터</em></b>
+        <span lang="en">TONGJI UNIVERSITY SIMULATOR</span>
+      </h1>
+      <div class="main-menu"></div>
+      <noscript>자바스크립트를 켜 주세요.</noscript>
+      <div class="edition">v1.0.0</div>
+      <div class="signature">비공식 캠퍼스 게임</div>
+    </section>
+  </main>
+  <dialog id="popup" aria-labelledby="modal-title"></dialog>
+  <div class="toast" role="status"></div>
+</body>
+</html>

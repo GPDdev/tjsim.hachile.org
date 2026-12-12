@@ -40,7 +40,7 @@ function nextTerm(s, random) {
 
 export function enroll(name, portrait, major, random = Math.random) {
   name = name.trim();
-  requireChoice(name && name.length <= 10 && [0, 1].includes(portrait) && majors[major]);
+  requireChoice(name && name.length <= 16 && [0, 1].includes(portrait) && majors[major]);
   const s = {
     name, portrait, major, term: 0, credits: 0, failures: 0, prep: 0,
     plan: '', ending: '', research: 0, practice: 0, social: 0, stress: 0,
@@ -61,7 +61,7 @@ export function gradePoint(s) {
 
 export function core(s) {
   const subject = majors[s.major].course;
-  return ['高等数学', '大学英语', subject + '基础', subject + '专题', '跨学科项目',
+  return ['高等数学', '大学英语', ['{0}基础', subject], ['{0}专题', subject], '跨学科项目',
     '专业综合实践', '毕业设计开题', '毕业设计与答辩'][s.term];
 }
 
@@ -87,8 +87,10 @@ function startRushOrLife(s, random) {
       effects[key] = (effects[key] || 0) + value;
     }
   }
-  const names = s.enrolled.map(id => courses[id].name).join('、');
-  log(s, '课表已确定', `选修了${names || '零门课'}，本学期共 ${loadCredits(s.enrolled)} 学分。${s.term === 0 ? '新学期开始了！选一项活动试试吧。' : ''}`, effects);
+  const names = s.enrolled.map(id => courses[id].name);
+  const list = names.length === 2 ? ['{0}、{1}', ...names] : names[0];
+  log(s, '课表已确定', ['选修了{0}，本学期共 {1} 学分。{2}', list, loadCredits(s.enrolled),
+    s.term === 0 ? '新学期开始了！选一项活动试试吧。' : ''], effects);
 }
 
 export function contestList(s) {
@@ -111,10 +113,10 @@ function compete(s, id, random) {
   if (score < chance) {
     const prize = score < chance * 0.2 ? '一等奖' : score < chance * 0.55 ? '二等奖' : '三等奖';
     s.awards.push({ term: s.term, name: contest.name, prize });
-    result = '你们拿到了' + prize + '！';
+    result = ['你们拿到了{0}！', prize];
   }
   const [first, second] = contest.skills;
-  log(s, contest.name, contest.story + result, { [first]: 8, [second]: 5, stress: 12 });
+  log(s, contest.name, ['{0}{1}', contest.story, result], { [first]: 8, [second]: 5, stress: 12 });
 }
 
 export function meeting(s, id) {
@@ -136,14 +138,14 @@ function date(s, id, kind) {
     s.partner = -1;
     s.dates = 0;
     s.affection[id] = 20;
-    log(s, '好好告别', `你和${person.name}聊了很久，决定退回朋友的位置。`, { stress: 8 });
+    log(s, '好好告别', ['你和{0}聊了很久，决定退回朋友的位置。', person.name], { stress: 8 });
     return;
   }
   if (kind === 'confess') {
     requireChoice(s.partner === -1 && s.affection[id] >= 60);
     s.partner = id;
     s.affection[id] = 80;
-    log(s, `和${person.name}在一起了`, person.yes, { stress: -22, social: 6 });
+    log(s, ['和{0}在一起了', person.name], person.yes, { stress: -22, social: 6 });
     return;
   }
   const partner = s.partner === id;
@@ -153,7 +155,7 @@ function date(s, id, kind) {
   const change = s.affection[id] - old;
   const title = partner ? '约会' : '相遇';
   const story = !partner && old >= 60 ? '今天没有表白，你们又在食堂聊了很久。' : current.story;
-  log(s, `${title} / ${person.name}${change ? ' 好感 +' + change : ''}`, story, { social: 6, stress: -14 });
+  log(s, ['{0} / {1}{2}', title, person.name, change ? [' 好感 +{0}', change] : ''], story, { social: 6, stress: -14 });
 }
 
 export function availableActivities(s) {
@@ -174,7 +176,7 @@ function useTurn(s, kind, id, random) {
     const activity = activities[kind];
     let text = pick(activity.stories, random);
     if (kind === 'practice' && s.practice < 20) {
-      text = `你和队友做出了${majors[s.major].project}。第一版还有很多问题，但总算迈出了第一步。`;
+      text = ['你和队友做出了{0}。第一版还有很多问题，但总算迈出了第一步。', majors[s.major].project];
     }
     if (kind === 'retake') {
       s.failures--;
@@ -227,7 +229,8 @@ function sitExam(s, id, random) {
   s.credits += earned;
   if (score < 60) s.failures++;
   s.phase = 'report';
-  log(s, s.term === 7 ? '毕业答辩' : '期末成绩', `综合成绩 ${score} 分，获得 ${earned} 学分。${score < 60 ? '有一门 4 学分课程需要补修。' : ''}`, { stress: option.stress });
+  log(s, s.term === 7 ? '毕业答辩' : '期末成绩', ['综合成绩 {0} 分，获得 {1} 学分。{2}', score, earned,
+    score < 60 ? '有一门 4 学分课程需要补修。' : ''], { stress: option.stress });
 }
 
 export function eligibility(s) {
@@ -304,7 +307,7 @@ export function step(previous, action, arg, random = Math.random) {
       requireChoice(action === 'tap' || action === 'lottery');
       const won = action === 'tap' ? Math.abs(arg - s.rushCenter) <= rushWidth / 2 : random() < waitlistChance;
       const course = s.queue[0];
-      log(s, won ? '抢课成功' : '名额已满', courses[course].name + (won ? '已加入课表。' : '没有抢到，可以补选。'));
+      log(s, won ? '抢课成功' : '名额已满', [won ? '{0}已加入课表。' : '{0}没有抢到，可以补选。', courses[course].name]);
       if (won) {
         s.enrolled.push(s.queue.shift());
         startRushOrLife(s, random);
@@ -324,7 +327,7 @@ export function step(previous, action, arg, random = Math.random) {
       const e = events[s.event];
       requireChoice(action === 'choice' && e.choices[arg]);
       const [label, effect] = e.choices[arg];
-      log(s, e.title, label + '。', effect);
+      log(s, e.title, label, effect);
       s.event = null;
       s.phase = 'life';
       break;
@@ -341,7 +344,7 @@ export function step(previous, action, arg, random = Math.random) {
       const plan = plans(s).find(item => item.id === arg);
       requireChoice(action === 'plan' && plan && plan.available !== false);
       s.plan = arg;
-      log(s, '大四去向', plan.name + '。' + plan.needs + '。');
+      log(s, '大四去向', ['{0} / {1}{2}', plan.name, plan.needs, '']);
       finishTerm(s, random);
       break;
     }

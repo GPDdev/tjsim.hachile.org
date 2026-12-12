@@ -9,6 +9,10 @@
 
 [同济大学模拟器](https://tjsim.hachile.org/) 是一款像素风校园生活模拟游戏。一局从大一上学期开始，走过八个学期，直到毕业。选课、竞赛、恋爱和偶遇都会影响这段大学生活。
 
+[简体中文](https://tjsim.hachile.org/) / [繁體中文](https://tjsim.hachile.org/fz/) / [English](https://tjsim.hachile.org/en/) / [日本語](https://tjsim.hachile.org/ja/) / [한국어](https://tjsim.hachile.org/ko/) / [Deutsch](https://tjsim.hachile.org/de/) / [Français](https://tjsim.hachile.org/fr/) / [Italiano](https://tjsim.hachile.org/it/)
+
+在标题画面或游戏中点右上角的地球图标切换语言。同一浏览器内的八个语言版本共用进度与结局图鉴，手记会随语言切换，玩家填写的名字保持原样。
+
 [![从四平路的校门开始游戏](assets/gate.webp)](https://tjsim.hachile.org/)
 
 [四年怎样度过](#四年怎样度过) / [存档与纪念卡](#存档与纪念卡) / [本地运行](#本地运行) / [测试与贡献](#测试与贡献) / [许可与素材](#许可与素材)
@@ -53,6 +57,8 @@ node --test
 ```
 
 [测试](tests/game.test.mjs) 覆盖抢课和补选、竞赛、恋爱、补修与推免条件，并从报到开始走完全部 12 种结局。测试指定随机数，便于复现不同路线。
+
+简体中文使用根目录的 [index.html](index.html)。更新页面或 [翻译词典](locales/) 后，运行 `node tools/pages.mjs` 生成其余七个入口页。各版本共用游戏逻辑和图片。[语言测试](tests/languages.test.mjs) 检查入口页、译文占位符及跨语言存档。
 
 欢迎提交校园事件和剧情。将课程、人物和事件写入 [campus.js](campus.js)，涉及结算规则时修改 [game.js](game.js) 并补充测试。页面渲染在 [views.js](views.js)，浏览器交互和存档在 [main.js](main.js)。提交前请检查电脑和手机布局，并说明如何触发新内容。
 

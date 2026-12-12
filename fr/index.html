@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Simulateur de l’Université Tongji</title>
+  <meta name="description" content="Retour à la rentrée pour quatre années à Tongji.">
+  <meta name="theme-color" content="#21365c">
+  <meta property="og:title" content="Simulateur de l’Université Tongji">
+  <meta property="og:description" content="Retour à la rentrée pour quatre années à Tongji.">
+  <meta property="og:image" content="https://tjsim.hachile.org/assets/gate.webp">
+  <link rel="icon" href="assets/cap.png" type="image/png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/ark-pixel-12px-proportional-zh_hans.ttf.woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body data-scene="gate">
+  <div class="backdrop" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="assets/gate-phone.webp">
+      <img src="assets/gate.webp" alt="" fetchpriority="high">
+    </picture>
+    <div class="landscape"></div>
+    <div class="leaves"></div>
+  </div>
+  <div class="utilities" aria-label="Paramètres"></div>
+  <main id="app">
+    <section class="splash">
+      <h1 class="title-art intl stacked" aria-label="Simulateur de l’Université Tongji">
+        <b class="wordmark" aria-hidden="true"><strong>UNIVERSITÉ TONGJI</strong> <em>SIMULATEUR</em></b>
+      </h1>
+      <div class="main-menu"></div>
+      <noscript>Active JavaScript pour jouer.</noscript>
+      <div class="edition">v1.0.0</div>
+      <div class="signature">Jeu non officiel</div>
+    </section>
+  </main>
+  <dialog id="popup" aria-labelledby="modal-title"></dialog>
+  <div class="toast" role="status"></div>
+</body>
+</html>
