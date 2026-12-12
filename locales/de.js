@@ -1,4 +1,5 @@
 export default {
+  "本游戏由学生独立制作，部分插图由 AI 生成。课程、成绩和升学规则为虚构设定，请以校方通知为准。浏览器保存进度，清除站点数据会移除本机存档。": "Unabhängiges Spiel mit KI-Bildern. Kurse, Noten und Regeln sind erfunden. Maßgeblich sind die Angaben der Universität. Das Löschen der Websitedaten entfernt den lokalen Spielstand.",
   "大一上": "1. Sem.",
   "大一下": "2. Sem.",
   "大二上": "3. Sem.",

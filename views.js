@@ -49,6 +49,7 @@ export function panel(title, content, sprite = 'book') {
 
 export function guide() {
   return panel(t('游戏指南'), `<div class="guide">
+    <p>${t('本游戏由学生独立制作，部分插图由 AI 生成。课程、成绩和升学规则为虚构设定，请以校方通知为准。浏览器保存进度，清除站点数据会移除本机存档。')}</p>
     <h3>${t('一张校园卡，八个学期')}</h3>
     <p>${t('每学期开学选 1 到 2 门选修课。必修课每学期 15 学分，毕业需要 144 学分，平均每学期至少再修 3 学分。')}</p>
     <h3>${t('热门课怎么抢？')}</h3>
