@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>同济大学模拟器 | Tongji University Simulator</title>
+  <meta name="description" content="从四平路 1239 号出发，选课、抢课、参加竞赛、恋爱、冲刺保研。用八个学期，写下自己的同济故事。">
+  <meta name="theme-color" content="#21365c">
+  <meta property="og:title" content="同济大学模拟器">
+  <meta property="og:description" content="回到大一报到那天，重新选择你的大学四年。">
+  <meta property="og:image" content="https://tjsim.hachile.org/assets/gate.webp">
+  <link rel="icon" href="assets/cap.png" type="image/png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/ark-pixel-12px-proportional-zh_hans.ttf.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/logo.webp">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body data-scene="gate">
+  <div class="backdrop" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="assets/gate-phone.webp">
+      <img src="assets/gate.webp" alt="" fetchpriority="high">
+    </picture>
+    <div class="landscape"></div>
+    <div class="leaves"></div>
+  </div>
+  <div class="utilities" aria-label="游戏设置"></div>
+  <main id="app">
+    <section class="splash">
+      <h1 class="title-art">
+        <img src="assets/logo.webp" alt="同济大学模拟器" fetchpriority="high">
+        <span lang="en">TONGJI UNIVERSITY SIMULATOR</span>
+      </h1>
+      <div class="main-menu"></div>
+      <noscript>请启用 JavaScript 开始游戏。</noscript>
+      <div class="edition">v1.0.0</div>
+      <div class="signature">非官方校园游戏</div>
+    </section>
+  </main>
+  <dialog id="popup" aria-labelledby="modal-title"></dialog>
+  <div class="toast" role="status"></div>
+</body>
+</html>
