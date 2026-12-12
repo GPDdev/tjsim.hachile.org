@@ -81,6 +81,20 @@ small { font-size:14px; }
   text-shadow:2px 2px #15244d,-1px -1px #15244d,1px -1px #15244d,-1px 1px #15244d,0 0 4px #15244d;
 }
 .edition { left:20px; letter-spacing:.07em; }
+.splash .cloud-button { position:absolute; left:max(24px,env(safe-area-inset-left)); top:max(20px,env(safe-area-inset-top)); min-width:80px; z-index:2 }
+.cloud { display:grid; gap:16px }
+.cloud .ug-account,.cloud-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; overflow-wrap:anywhere }
+.cloud .ug-account a { color:var(--ink); font-weight:bold }
+.cloud .ug-account button { color:var(--ink); border:2px solid var(--ink); background:#ffdf62; padding:8px 12px; font:inherit }
+.cloud-actions .pixel { font-size:16px; padding-inline:12px; white-space:normal }
+.cloud-actions .pixel:disabled { opacity:.55; cursor:default }
+.cloud-status { font-weight:bold }
+@media(max-width:550px) {
+  .splash .cloud-button { left:12px; top:max(16px,env(safe-area-inset-top)); min-width:0; padding-inline:8px; font-size:14px }
+  .at-title .utilities .language span { display:none }
+  .at-title .utilities .language { padding-inline:6px }
+  .at-title .utilities { gap:5px; right:10px }
+}
 .signature { right:20px; }
 .resume { width:max-content; max-width:100%; bottom:auto; top:calc(100% + 10px); left:50%; transform:translateX(-50%); font-size:14px; font-weight:700; white-space:nowrap; }
 .utilities { position:absolute; top:max(20px,env(safe-area-inset-top)); right:max(24px,env(safe-area-inset-right)); display:flex; gap:10px; z-index:3; }

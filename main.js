@@ -4,6 +4,7 @@ import { enroll, gradePoint, readableSave, step } from './game.js';
 import { button, classmates, collection, competitions, dateScene, gameView, guide, menu,
   panel, records, registration, utility } from './views.js';
 import { chime, toggleMusic } from './sound.js';
+import { setupCloud, cloudLabel } from './cloud.js';
 
 const app = document.querySelector('#app');
 const splash = app.innerHTML;
@@ -65,6 +66,14 @@ function titleScreen() {
   document.body.className = 'at-title';
   document.body.dataset.scene = 'gate';
   app.innerHTML = splash;
+  const cloudButton = document.createElement('button');
+  cloudButton.className='pixel square cloud-button';
+  cloudButton.type='button';
+  cloudButton.textContent='UniGun';
+  cloudButton.title=cloudLabel;
+  cloudButton.setAttribute('aria-label','UniGun / '+cloudLabel);
+  cloudButton.onclick=showCloud;
+  app.querySelector('.splash').append(cloudButton);
   app.querySelector('.main-menu').innerHTML = menu(game);
   if (!canSave) {
     const resume = app.querySelector('.resume');
@@ -266,8 +275,22 @@ for (let i = 0; i < 14; i++) {
   leaf.style.animationDuration = 10 + i % 7 + 's';
   leaves.append(leaf);
 }
+const showCloud = setupCloud({
+  modal,popup,notify,
+  current:()=>({game,unlocked,title:atTitle}),
+  restore(data) {
+    const merged = [...new Set([...unlocked,...data.unlocked])];
+    localStorage.setItem(saveKey,JSON.stringify({game:data.game,unlocked:merged}));
+    game=data.game;
+    unlocked=merged;
+    canSave=true;
+    popup.close();
+    titleScreen();
+  }
+});
 load();
 if (location.hash === '#play' && game) {
   history.replaceState(null, '', location.pathname + location.search);
   play();
 } else titleScreen();
+if (location.hash==='#cloud') showCloud();

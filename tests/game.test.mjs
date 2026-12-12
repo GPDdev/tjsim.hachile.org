@@ -6,6 +6,7 @@ import {
   readableSave, requiredCredits, step, turnsPerTerm
 } from '../game.js';
 import { gameView, records } from '../views.js';
+import { checked } from '../cloud-save.js';
 
 const first = () => 0;
 const last = () => 0.99999;
@@ -25,6 +26,15 @@ test('enrollment and course limits do not mutate the previous save', () => {
   assert.equal(readableSave({ ...s, phase: 'event' }), false);
   assert.equal(readableSave({ ...s, journal: [] }), false);
   assert.ok(gameView(enroll('<b>&', 1, 3)).includes('&lt;b&gt;&amp;'));
+});
+
+test('a damaged cloud save is rejected before local progress is replaced', () => {
+  const game = choose(freshman(),1);
+  for (const changes of [
+    { partner:100 }, { selected:[99] }, { reports:[{ gp:2 }] },
+    { journal:[{ ...game.journal[0],delta:null }] },
+    { journal:[{ ...game.journal[0],text:'<b>Invalid</b>' }] }
+  ]) assert.throws(() => checked({game:{...game,...changes},unlocked:[]}));
 });
 
 test('two popular electives can be won by timing and lottery', () => {
@@ -123,6 +133,7 @@ function playThrough(target) {
   function act(action, id) {
     const saved = JSON.parse(JSON.stringify(s));
     assert.ok(readableSave(saved), s.phase);
+    assert.equal(checked({game:saved,unlocked:[]}).game, saved);
     assert.ok(gameView(saved).includes('class="game"'));
     s = step(saved, action, id, first);
     for (const key of Object.keys(stats)) assert.ok(s[key] >= 0 && s[key] <= 100, key);
